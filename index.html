@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rishav | Project Hub</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #030712;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            /* Consistent Radial Gradient from Slink UI */
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(192, 132, 252, 0.1) 0px, transparent 50%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hub-container {
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        header { margin-bottom: 60px; }
+        
+        h1 { 
+            font-size: clamp(2.5rem, 8vw, 4rem); 
+            font-weight: 700; 
+            margin: 0; 
+            letter-spacing: -3px; 
+            background: linear-gradient(to right, #818cf8, #c084fc); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+
+        .subtitle { 
+            color: var(--text-muted); 
+            font-size: 1.1rem; 
+            margin-top: 10px; 
+            font-weight: 400;
+        }
+
+        /* GRID SYSTEM */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            width: 100%;
+        }
+
+        .project-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 40px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            font-size: 1.5rem;
+        }
+
+        .project-card h2 {
+            font-size: 1.8rem;
+            margin: 0 0 12px 0;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0 0 25px 0;
+        }
+
+        .btn-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-card:hover .btn-label { color: #818cf8; }
+
+        /* Mobile View Optimization */
+        @media (max-width: 480px) {
+            body { padding: 40px 15px; }
+            .project-grid { grid-template-columns: 1fr; }
+            .project-card { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hub-container">
+        <header>
+            <h1>Rishav.</h1>
+            <p class="subtitle">Junior HR Executive & Web Developer Portfolio</p>
+        </header>
+
+        <main class="project-grid">
+            <a href="https://rishwebb.github.io/Link-Shortner/" class="project-card">
+                <div class="icon-box">🔗</div>
+                <h2>Slink.</h2>
+                <p>A premium, cloud-powered URL infrastructure with real-time redirection and cross-device synchronization.</p>
+                <div class="btn-label">Launch Infrastructure →</div>
+            </a>
+
+            <a href="https://rishwebb.github.io/Sub-to-Unlock-LTD/" class="project-card">
+                <div class="icon-box">🔓</div>
+                <h2>Unlock LTD</h2>
+                <p>An advanced creator utility designed to bridge content engagement and secure link access.</p>
+                <div class="btn-label">Launch Application →</div>
+            </a>
+        </main>
+
+        <footer style="margin-top: 80px; color: #475569; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">
+            &copy; 2026 Rishav Biswas • Built with Cloud Architecture
+        </footer>
+    </div>
+
+</body>
+</html>
